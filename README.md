@@ -58,7 +58,17 @@ Para que TVHeadend funcione como un sintonizador TDT en una Raspberry Pi, necesi
    ```
 4. Instala y configura TVHeadend para escanear los canales de TDT.
 
----
+El principal problema de este paso es que en la distribución de tvheadend están las frecuencias de cada región pero estas cambian habitualmente, con lo que al realizar un barrido de todas las frecuencias, si en el fichero de configuración de cada canal no cuadra exactamente con la frecuencia actualizada del canal, el canal no aparecerá. Este fichero se puede editar fácilmente en la ruta 
+~/.kodi/addons/service.tvheadend42/dvb-scan/dvb-t/es-Madrid para el caso de que se necesite actualizar las frecuencias de los canales de Madrid. Dejo en mi repositorio el último archivo que yo he utilizado con las frecuencias de los canales en Diciembre 2024·
+   ```bash
+   cd ~/.kodi/addons/service.tvheadend42/dvb-scan/dvb-t
+   mv es-Madrid es-Madrid.bk
+   wget  https://github.com/mahdsip/tvheadend-madrid-tv-channels/edit/main/es-Madrid
+   systemctl status service.tvheadend42.service
+   systemctl restart service.tvheadend42.service
+   ```
+Una vez reiniciado el servicio y se haya cargado la última versión del archivo, se podrá hacer de nuevo una búsqueda de canales seleccionado canales de Madrid y aperecerán todos los que estén declarados en este archivo.
+
 
 ## 🔗 Enlaces útiles
 
