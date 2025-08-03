@@ -69,6 +69,124 @@ El principal problema de este paso es que en la distribución de tvheadend está
    ```
 Una vez reiniciado el servicio y se haya cargado la última versión del archivo, se podrá hacer de nuevo una búsqueda de canales seleccionado canales de Madrid y aperecerán todos los que estén declarados en este archivo.
 
+5. Sintoniza los canales en TVHeadend
+## 5.1. Accede a la interfaz web
+
+Abre tu navegador e introduce la IP del servidor:
+
+```
+http://<IP-del-servidor>:9981
+```
+
+Ejemplo:
+```
+http://192.168.1.100:9981
+```
+
+---
+
+## 5.2. Usa el asistente de configuración (si es la primera vez)
+
+Si es tu primer acceso, sigue los pasos del asistente para configurar red, adaptador, y usuarios. Si ya lo hiciste, sigue con la configuración manual.
+
+---
+
+## 5.3. Configurar una red DVB-T para España
+
+Ve a:
+
+```
+Configuration → DVB Inputs → Networks
+```
+
+Haz clic en **"Add"**:
+
+- **Network Type:** DVB-T Network
+- **Pre-defined Muxes:** selecciona la región de España adecuada, como:
+  - `Europe / Spain / Madrid`
+  - `Europe / Spain / Barcelona`
+  - `Europe / Spain / Valencia`
+
+Guarda los cambios.
+
+---
+
+## 5.4. Asociar adaptador a la red
+
+Ve a:
+
+```
+Configuration → DVB Inputs → TV Adapters
+```
+
+1. Selecciona tu adaptador DVB-T/T2.
+2. Activa la casilla **"Enabled"**.
+3. En **"Networks"**, elige la red creada antes.
+4. Guarda.
+
+---
+
+## 5.5. Escaneo de muxes
+
+TVHeadend escaneará automáticamente las frecuencias. Consulta:
+
+```
+Configuration → DVB Inputs → Muxes
+```
+
+Ahí verás el estado del escaneo y si se han encontrado servicios (canales).
+
+---
+
+## 5.6. Mapear servicios a canales
+
+Una vez finalizado el escaneo:
+
+1. Ve a `Configuration → DVB Inputs → Services`.
+2. Haz clic en **"Map All"** para convertir los servicios en canales.
+
+---
+
+## 5.7. Gestionar canales
+
+Ve a:
+
+```
+Configuration → Channel / EPG → Channels
+```
+
+Aquí puedes:
+
+- Renombrar canales.
+- Reordenar el número de canal.
+- Ocultar los que no uses.
+
+---
+
+## 5.8. Reiniciar el servicio (opcional)
+
+```bash
+sudo systemctl restart tvheadend
+```
+
+---
+
+## 5.9. Verificar canales en VLC o Kodi
+
+Para usar en VLC:
+
+1. Menú `Medio → Abrir ubicación de red`
+2. Introduce: `http://<ip-del-servidor>:9981/playlist`
+
+Para Kodi, usa el addon "TVHeadend HTSP Client".
+
+---
+
+## ✅ ¡Listo!
+
+Ahora puedes disfrutar de los canales TDT de España en red local con grabación y guía EPG gracias a TVHeadend.
+
+
 
 ## 🔗 Enlaces útiles
 
