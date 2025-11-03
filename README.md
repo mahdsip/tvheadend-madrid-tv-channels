@@ -182,6 +182,59 @@ Para Kodi, usa el addon "TVHeadend HTSP Client".
 
 ---
 
+## 6. Configuración Manual de TVHeadend con w_scan
+
+Para integrar el uso de w_scan con TVHeadend y tener un flujo automatizado para descubrir todas las frecuencias y configurar TVHeadend para escanearlas y gestionar los canales, sigue estos pasos:
+
+### Paso 1. Usa w_scan para descubrir frecuencias y canales
+
+Ejecuta el comando en tu Raspberry Pi (asegurándote de que TVHeadend está detenido y tienes permisos sudo):
+
+```bash
+sudo systemctl stop tvheadend
+sudo w_scan -ft -c ES -L > channels.conf
+```
+
+Este comando realizará un barrido completo y crea un fichero `channels.conf` con información de todos los canales y frecuencias encontradas en España.
+
+### Paso 2. Extraer frecuencias (multiplexes) del fichero channels.conf
+
+- Abre el fichero `channels.conf` y extrae las frecuencias (en Hz) listadas que corresponden a los multiplex DVB-T captados.
+- Puedes hacer un script rápido o seleccionar manualmente las frecuencias (normalmente son en la banda de 474MHz a 858MHz, ej: 482000000, 506000000, 514000000, etc).
+
+### Paso 3. Configura TVHeadend con las frecuencias detectadas
+
+1. Entra a la interfaz web de TVHeadend.
+2. Ve a `Configuration > DVB Inputs > Networks`, crea o edita una red DVB-T para España/Madrid.
+3. En la pestaña **Muxes** de esa red, añade un mux con cada frecuencia detectada.
+   - Configura parámetros típicos: ancho de banda 8000000, modulación QAM_64, modo transmisión 8K, intervalo de guarda 1/4.
+4. Guarda todos los muxes.
+
+### Paso 4. Escaneo en TVHeadend y mapa de canales
+
+1. Con las frecuencias añadidas, usa la opción **Force Scan** para que TVHeadend escanee todos los multiplex detectados.
+2. TVHeadend detectará los servicios (canales) para cada frecuencia y los mapeará en la pestaña **Channels**.
+3. Ajusta y organiza los canales según sea necesario.
+
+### Paso 5. Automatización periódica (opcional)
+
+- TVHeadend puede realizar escaneos periódicos automáticos para detectar cambios en la emisión.
+- Configura la red DVB-T para que escanee automáticamente con una frecuencia de actualización adecuada.
+- Puedes programar scripts que ejecuten periódicamente w_scan para actualizar frecuencias y usar APIs (o editar archivos config) para sincronizarlo con TVHeadend, aunque esto es más avanzado.
+
+### Archivos de configuración incluidos
+
+En este repositorio se incluyen varios archivos de configuración con las frecuencias de Madrid:
+
+- **`channels.conf`** - Archivo generado por w_scan con todos los canales y frecuencias detectadas en Madrid
+- **`es-Madrid.orig`** - Archivo original de configuración de TVHeadend proporcionado por la distribución
+- **`es-Madrid.completo`** - Configuración de TVHeadend con la lista completa de muxes detectados en el escaneo
+- **`es-Madrid`** - Archivo seleccionado y optimizado que estoy utilizando actualmente en TVHeadend como configuración de Madrid
+
+El archivo `es-Madrid` contiene únicamente los muxes que han demostrado funcionar correctamente y proporcionar una buena recepción de señal, eliminando frecuencias problemáticas o con baja calidad de señal.
+
+---
+
 ## ✅ ¡Listo!
 
 Ahora puedes disfrutar de los canales TDT de España en red local con grabación y guía EPG gracias a TVHeadend.
